@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@iconify/react";
 import {
-  awards,
+  achievements,
+  certifications,
   education,
   experience,
   news,
@@ -12,6 +13,7 @@ import {
   services,
   sections,
   siteMeta,
+  skills,
   talks,
   teaching
 } from "./content/index.js";
@@ -23,6 +25,7 @@ import {
   publicationGroupIconMap,
   sectionIconMap,
   serviceIconMap,
+  skillIconMap,
   statusIconMap,
   venueIcon
 } from "./icons.js";
@@ -46,6 +49,7 @@ function App() {
   );
 
   const sectionContent = {
+    hero: <Hero />,
     about: (
       <div className="intro-copy">
         {profile.about.map((paragraph, index) => (
@@ -81,7 +85,9 @@ function App() {
     talks: <Timeline items={talks} />,
     education: <Timeline items={education} />,
     experience: <Timeline items={experience} />,
-    awards: <HonorsList items={awards} />,
+    skills: <SkillList items={skills} />,
+    achievements: <EntryList items={achievements} filterable emptyText="No achievements added yet." />,
+    certifications: <EntryList items={certifications} emptyText="No certifications added yet." />,
     service: <ServiceList items={services} />
   };
 
@@ -89,20 +95,33 @@ function App() {
     document.title = siteMeta.title;
   }, []);
 
+  // Fade sections in as they scroll into view. Skipped for reduced-motion users and without IntersectionObserver.
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return undefined;
+
+    const targets = document.querySelectorAll(".content-main .section:not(.hero-section)");
+    document.documentElement.classList.add("js-reveal");
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      }),
+      { threshold: 0.05 }
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("js-reveal");
+    };
+  }, []);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = (event) => {
-      setTheme(event.matches ? "dark" : "light");
-    };
-
-    media.addEventListener("change", handleChange);
-    return () => media.removeEventListener("change", handleChange);
-  }, []);
 
   return (
     <>
@@ -112,7 +131,7 @@ function App() {
       <header className="site-header">
         <a className="brand" href="#about" aria-label={`${siteMeta.brand} home`}>
           <img
-            src="images/athena-mark.svg"
+            src="images/vj-mark.svg"
             width="30"
             height="30"
             alt=""
@@ -159,6 +178,14 @@ function App() {
           {visibleSections.map((section) => {
             const content = sectionContent[section.id];
             if (!content) return null;
+
+            if (section.id === "hero") {
+              return (
+                <section className="section hero-section" id="hero" key="hero" aria-label="Introduction">
+                  {content}
+                </section>
+              );
+            }
 
             return (
               <section className={`section${section.id === "about" ? " about-section" : ""}`} id={section.id} key={section.id}>
@@ -246,7 +273,7 @@ function SidebarProfile() {
       <div id="profile-details" className={`sidebar-collapsible${detailsOpen ? " is-open" : ""}`}>
         {profile.focus?.length ? (
           <div className="sidebar-block">
-            <h2>Research Focus</h2>
+            <h2>Focus</h2>
             <TagList items={profile.focus} className="focus-row" />
           </div>
         ) : null}
@@ -455,9 +482,10 @@ function PublicationMeta({ paper, compact = false }) {
 
 function ProjectList({ items, githubStats }) {
   return (
-    <div className="project-grid" role="region" aria-label="Projects" tabIndex={0}>
+    <div className="project-grid">
       {items.map((project) => (
-        <article className="project-card" key={project.title}>
+        <article className={`project-card${project.featured ? " is-featured" : ""}`} key={project.title}>
+          {project.images?.length ? <ProjectGallery images={project.images} title={project.title} priority={project.featured} /> : null}
           <div className="project-card-head">
             <h3>{project.title}</h3>
             {project.status ? (
@@ -468,11 +496,49 @@ function ProjectList({ items, githubStats }) {
             ) : null}
           </div>
           <p>{project.summary}</p>
+          {project.highlights?.length ? (
+            <ul className="project-highlights">
+              {project.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          ) : null}
           {project.tags?.length ? <TagList items={project.tags} className="project-tags" /> : null}
           <ActionLinks links={project.links} githubStats={githubStats} />
         </article>
       ))}
     </div>
+  );
+}
+
+// Cover screenshot plus a thumbnail strip. Clicking a thumbnail swaps the cover; clicking the cover opens it full size.
+function ProjectGallery({ images, title, priority = false }) {
+  const [active, setActive] = useState(0);
+  const current = images[active];
+
+  return (
+    <figure className="project-gallery">
+      <a className="project-cover" href={current.src} target="_blank" rel="noreferrer" aria-label={`Open ${title} screenshot full size`}>
+        <img src={current.src} alt={current.alt} loading={priority ? "eager" : "lazy"} decoding="async" />
+      </a>
+      {images.length > 1 ? (
+        <div className="project-thumbs" role="group" aria-label={`${title} screenshots`}>
+          {images.map((image, index) => (
+            <button
+              key={image.src}
+              type="button"
+              className="project-thumb"
+              aria-pressed={index === active}
+              aria-label={`Show ${image.caption ?? `screenshot ${index + 1}`}`}
+              onClick={() => setActive(index)}
+            >
+              <img src={image.src} alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {current.caption ? <figcaption>{current.caption}</figcaption> : null}
+    </figure>
   );
 }
 
@@ -582,21 +648,150 @@ function Timeline({ items }) {
   );
 }
 
-function HonorsList({ items }) {
-  return (
-    <div className="honor-list">
-      {items.map((item) => {
-        const { title, year } = splitTrailingYear(item);
+function Hero() {
+  const hero = profile.hero;
+  if (!hero) return null;
+  const order = ["Resume", "GitHub", "LinkedIn", "Email"];
+  const links = order.map((icon) => profile.links.find((link) => link.icon === icon)).filter(Boolean);
 
-        return (
-          <div className="honor-row" key={item}>
-            <span>{title}</span>
-            {year ? <time>{year}</time> : null}
-          </div>
-        );
-      })}
+  return (
+    <div className="hero">
+      {hero.eyebrow ? <p className="hero-eyebrow">{hero.eyebrow}</p> : null}
+      <p className="hero-name">{profile.name}</p>
+      <h2 className="hero-headline">{hero.headline}</h2>
+      {hero.tagline ? <p className="hero-tagline">{hero.tagline}</p> : null}
+      <div className="hero-actions">
+        {links.map((link, index) => (
+          <a
+            key={link.label}
+            className={`hero-button${index === 0 ? " is-primary" : ""}`}
+            href={link.href}
+            target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+            rel="noreferrer"
+          >
+            <i className={profileIconMap[link.icon] ?? profileIconMap.Website} aria-hidden="true" />
+            <span>{link.label}</span>
+          </a>
+        ))}
+      </div>
+      {hero.stats?.length ? (
+        <dl className="hero-stats">
+          {hero.stats.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
     </div>
   );
+}
+
+function SkillList({ items }) {
+  return (
+    <div className="service-groups">
+      {items.map((group) => (
+        <section className="service-group" key={group.category}>
+          <h3>
+            <TitleIcon icon={skillIconMap[group.category] ?? fallbackTitleIcon} compact />
+            <span>{group.category}</span>
+          </h3>
+          <div className="service-chip-grid">
+            {group.items.map((item) => (
+              <span className="service-chip" key={item}>
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// Renders achievements and certifications. Entries are plain data (see src/content/achievements.js);
+// featured entries come first, then the newest date. Category filter buttons are built from the data.
+function EntryList({ items, filterable = false, emptyText }) {
+  const [category, setCategory] = useState("All");
+  const sorted = useMemo(() => sortEntries(items), [items]);
+  const categories = useMemo(
+    () => [...new Set(sorted.map((item) => item.category).filter(Boolean))],
+    [sorted]
+  );
+  const visible = category === "All" ? sorted : sorted.filter((item) => item.category === category);
+
+  if (!sorted.length) return <p className="entry-empty">{emptyText}</p>;
+
+  return (
+    <>
+      {filterable && categories.length > 1 ? (
+        <div className="entry-filters" role="group" aria-label="Filter by category">
+          {["All", ...categories].map((name) => (
+            <button
+              key={name}
+              type="button"
+              className="entry-filter"
+              aria-pressed={category === name}
+              onClick={() => setCategory(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div className="entry-grid">
+        {visible.map((item) => (
+          <EntryCard key={`${item.title}-${item.date ?? ""}`} item={item} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function EntryCard({ item }) {
+  const meta = [item.organization, formatEntryDate(item.date)].filter(Boolean).join(" · ");
+
+  return (
+    <article className={`entry-card${item.featured ? " is-featured" : ""}`}>
+      {item.image ? (
+        <img className="entry-image" src={item.image} alt={item.imageAlt ?? ""} loading="lazy" decoding="async" />
+      ) : null}
+      <div className="entry-body">
+        {item.category || item.featured ? (
+          <div className="entry-badges">
+            {item.featured ? <span className="entry-badge entry-badge-featured">Featured</span> : null}
+            {item.category ? <span className="entry-badge">{item.category}</span> : null}
+          </div>
+        ) : null}
+        <h3>{item.title}</h3>
+        {meta ? <p className="entry-meta">{meta}</p> : null}
+        {item.description ? <p>{item.description}</p> : null}
+        {item.url ? (
+          <ActionLinks links={[{ label: item.linkLabel ?? "View credential", href: item.url }]} />
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+function sortEntries(items) {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.item.featured)) - Number(Boolean(a.item.featured)) ||
+        String(b.item.date ?? "").localeCompare(String(a.item.date ?? "")) ||
+        a.index - b.index
+    )
+    .map(({ item }) => item);
+}
+
+function formatEntryDate(value) {
+  if (!value) return "";
+  const [year, month] = String(value).split("-");
+  if (!month) return year;
+  return new Date(Number(year), Number(month) - 1).toLocaleDateString("en", { month: "short", year: "numeric" });
 }
 
 function ServiceList({ items }) {
@@ -894,9 +1089,9 @@ function highlightAuthors(authors = "") {
   ));
 }
 
+// Always start with the white theme; the header button still lets visitors switch to dark.
 function getInitialTheme() {
-  if (typeof window === "undefined") return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 function runAfterInitialLoad(callback) {

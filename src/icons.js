@@ -21,7 +21,13 @@ import openBookIcon from "@iconify-icons/twemoji/open-book";
 import rocketIcon from "@iconify-icons/twemoji/rocket";
 import schoolIcon from "@iconify-icons/twemoji/school";
 import speechBalloonIcon from "@iconify-icons/twemoji/speech-balloon";
+import brainIcon from "@iconify-icons/twemoji/brain";
+import gearIcon from "@iconify-icons/twemoji/gear";
+import laptopIcon from "@iconify-icons/twemoji/laptop";
+import militaryMedalIcon from "@iconify-icons/twemoji/military-medal";
+import scrollIcon from "@iconify-icons/twemoji/scroll";
 import telescopeIcon from "@iconify-icons/twemoji/telescope";
+import toolboxIcon from "@iconify-icons/twemoji/toolbox";
 import trophyIcon from "@iconify-icons/twemoji/trophy";
 
 export const profileIconMap = {
@@ -61,6 +67,9 @@ export const sectionIconMap = {
   Experience: briefcaseIcon,
   Awards: trophyIcon,
   Honors: trophyIcon,
+  Achievements: trophyIcon,
+  Certifications: scrollIcon,
+  Skills: toolboxIcon,
   "Academic Service": clipboardIcon,
   Service: clipboardIcon
 };
@@ -87,6 +96,15 @@ export const serviceIconMap = {
   "Area Chair": clipboardIcon,
   Organizer: calendarIcon,
   Mentor: graduationCapIcon
+};
+
+// Icons for skill group headings (src/content/skills.js). Unknown names use the default icon.
+export const skillIconMap = {
+  "Languages & Web": laptopIcon,
+  "LLM & AI Concepts": brainIcon,
+  "Frameworks & Libraries": gearIcon,
+  "Tools & Practice": toolboxIcon,
+  Achievements: militaryMedalIcon
 };
 
 export const newsIconMap = {

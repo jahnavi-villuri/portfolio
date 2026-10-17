@@ -1,172 +1,63 @@
-<div align="center">
-  <img src="public/images/athena-mark.svg" width="88" alt="Athena logo" />
-  <h1>Athena Personal Academic Page</h1>
-  <p>A clean, publication-first academic homepage for researchers.</p>
-  <p>
-    <a href="https://aaronz345.github.io/Athena-personal-academic-page/"><strong>View the live demo ↗</strong></a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/new?template_name=Athena-personal-academic-page&template_owner=AaronZ345"><strong>Use this template ↗</strong></a>
-    &nbsp;·&nbsp;
-    <a href="src/content/README.md">Content guide</a>
-    &nbsp;·&nbsp;
-    <a href="#deploy-with-github-pages">Deployment</a>
-  </p>
-  <p>
-    <a href="https://github.com/AaronZ345/Athena-personal-academic-page/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/AaronZ345/Athena-personal-academic-page/pages.yml?branch=main&label=deploy&style=flat-square" alt="GitHub Pages deployment" /></a>
-    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" /></a>
-    <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 7" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/AaronZ345/Athena-personal-academic-page?style=flat-square" alt="MIT license" /></a>
-  </p>
-</div>
+# Villuri Jahnavi · Portfolio
 
-<a href="https://aaronz345.github.io/Athena-personal-academic-page/">
-  <img src="public/images/athena-og.svg" width="100%" alt="Preview of Athena Personal Academic Page" />
-</a>
+Personal portfolio built on the open-source [Athena Personal Academic Page](https://github.com/AaronZ345/Athena-personal-academic-page) template (React 19 + Vite 7, MIT licence, see `LICENSE`). All content lives in `src/content/`; the components only render it.
 
-Athena is a React and Vite template for maintaining an academic website without mixing content into page components. Profiles, publications, projects, teaching, talks, awards, service, and site metadata all live in small files under `src/content/`.
+## Run
 
-## What is included
+```bash
+npm ci            # first time only
+npm run dev       # http://127.0.0.1:5173
+npm run check     # validates the content files
+npm run build     # runs the check, then builds to dist/
+npm run preview   # serves the production build
+```
 
-| Area | What Athena provides |
+## Where things are
+
+| What | File |
 | --- | --- |
-| Research profile | Compact profile sidebar, research interests, contact links, CV, Scholar, ORCID, DBLP, GitHub, and more |
-| Publications | Grouped papers, featured cards, compact rows, figures, equal-contribution notes, artifact links, and automatic metrics |
-| Academic activity | News, projects, teaching, talks, education, experience, awards, and service sections |
-| Project links | Repository-aware action links with cached GitHub star counts and static fallbacks |
-| Presentation | Responsive desktop and mobile layouts, light and dark themes, sticky navigation, and accessible image fallbacks |
-| Publishing | SEO and social metadata plus a ready-to-run GitHub Pages workflow |
+| Name, photo, about text, contact links | `src/content/profile.js` |
+| Section order, page title, social preview | `src/content/site.js` |
+| Projects | `src/content/projects.js` |
+| Achievements | `src/content/achievements.js` |
+| Certifications | `src/content/certifications.js` |
+| Skills | `src/content/skills.js` |
+| Education | `src/content/education.js` |
+| Photo | `public/images/avatar.jpg` |
+| Resume (served at `/resume.pdf`) | `public/resume.pdf` |
 
-Section order, navigation labels, notes, and visibility are controlled from one array in `src/content/site.js`. There is no second navigation config to keep in sync.
+Unused template sections (news, publications, teaching, talks, experience, service) are empty and not listed in `sections`.
 
-## Start in three steps
+## Add an achievement
 
-### 1. Create your site
+1. Open `src/content/achievements.js`.
+2. Copy the commented template at the top of the file into the list and fill it in. Only `title` is required; the optional fields are `organization`, `date` (`"2026-03"`), `category`, `description`, `url` (certificate or proof link), `image` + `imageAlt`, and `featured`.
+3. Save. The entry appears on the page automatically (featured first, then newest). A new `category` gets its own filter button. No component or layout changes are needed.
 
-Click [Use this template](https://github.com/new?template_name=Athena-personal-academic-page&template_owner=AaronZ345) to create a clean repository without Athena's commit history. For a root GitHub Pages site, name it `USERNAME.github.io`.
+To show a picture, put the file in `public/images/achievements/` and set `image: "images/achievements/your-file.jpg"` with an `imageAlt`.
 
-```bash
-git clone https://github.com/USERNAME/USERNAME.github.io.git
-cd USERNAME.github.io
-```
+Certifications work the same way in `src/content/certifications.js` (pictures in `public/images/certificates/`). Projects work the same way in `src/content/projects.js`; leave out a link to hide it.
 
-Keeping the repository name is also fine; GitHub Pages will publish it at `https://USERNAME.github.io/REPOSITORY/`.
+`npm run check` catches missing titles, bad URLs or dates, and missing image files, and it runs before every build.
 
-### 2. Run it locally
+## Add project screenshots
 
-```bash
-npm ci
-npm run dev
-```
-
-Open `http://127.0.0.1:5173/`.
-
-### 3. Replace the sample content
-
-Most users only need to edit `src/content/` and add images to `public/images/`.
-
-| Start here | Controls |
-| --- | --- |
-| `src/content/profile.js` | Name, role, affiliation, avatar, contact links, research focus, and bio |
-| `src/content/publications.js` | Papers, groups, venues, links, tags, figures, and featured cards |
-| `src/content/site.js` | Site title, metadata, repository link, section order, labels, and visibility |
-| `src/content/news.js` | News timeline |
-| `src/content/projects.js` | Research projects and repository links |
-| `src/content/teaching.js`, `talks.js` | Teaching and talks |
-| `src/content/education.js`, `experience.js` | Education and positions |
-| `src/content/awards.js`, `services.js` | Honors and academic service |
-
-The [content reference](src/content/README.md) documents every field, including publication grouping, rich text fragments, card selection, image paths, and project layout.
-
-For a first publish, start with `profile.js`, `publications.js`, and `site.js`. The remaining sections can stay as examples or be disabled from the `sections` array until you need them.
-
-## Publications
-
-Each paper uses a `group` string. Preferred group order comes from `publicationGroups` in `src/content/site.js`; groups that are not listed there still appear afterward.
-
-Card layout is explicit:
-
-- `featured: true` renders a large publication card.
-- Missing or false `featured` renders a compact row.
-- A featured paper may omit `image`; Athena then shows a generated text placeholder.
-- Adding an image does not automatically make a paper featured.
-
-Featured papers appear before compact papers within a group. Array order is preserved inside both sets.
-
-## Sections and navigation
-
-The `sections` array in `src/content/site.js` controls page order and the top navigation:
+Put the image in `public/images/projects/` and add it to the project in `src/content/projects.js`:
 
 ```js
-{ id: "talks", title: "Talks", nav: "Talks", enabled: false }
+images: [
+  { src: "images/projects/my-shot.jpg", alt: "What the screenshot shows", caption: "Short label" }
+]
 ```
 
-- Set `enabled: false` to hide a section.
-- Set `nav: false` to keep a section on the page but remove it from the top navigation.
-- Reorder entries to reorder the page.
+The first image is the cover and the rest become clickable thumbnails. `alt` is required (`npm run check` enforces it). Keep each file under about 150 KB so the page stays fast.
 
-## Images
+## Update the resume
 
-Store site images in `public/images/` and use paths without a leading slash:
+Edit `resume/resume.html`, then run `powershell -File resume/build.ps1` (needs Microsoft Edge). It rebuilds `resume/Jahnavi_resume.pdf` and copies it to `public/resume.pdf`.
 
-```js
-image: "images/my-paper.png"
-```
+## Deploy
 
-That path format works for both root sites and project-page deployments. Publication figures use a `16:9` frame with `object-fit: contain`.
+`.github/workflows/pages.yml` publishes to GitHub Pages when you push to `main`. Before deploying, set the real `url` and `image` in `src/content/site.js`. The git remote of the original template is named `upstream`; point `origin` at your own repository first.
 
-For `.png`, `.jpg`, and `.jpeg` publication figures, Athena requests a same-name WebP first and retains the original as a fallback:
-
-```text
-public/images/my-paper.png
-public/images/my-paper.webp
-```
-
-Images already stored as `.webp` or `.svg` are used directly. See the [image guide](src/content/README.md#publication-images-and-webp) for conversion commands and favicon setup.
-
-## Links and GitHub stats
-
-Athena recognizes common link labels such as `Paper`, `Code`, `Dataset`, `Demo`, `Slides`, `Video`, `DOI`, `BibTeX`, `Poster`, `Documentation`, `Project`, and `Download` and assigns matching icons.
-
-Repository links can include a static star fallback:
-
-```js
-{ label: "Code", href: "https://github.com/owner/repo", stars: 128 }
-```
-
-The fallback appears immediately. Athena refreshes it from the GitHub API when the persistent browser cache is missing or stale and keeps the last successful value if anonymous API requests are rate-limited. Stats appear on repository-style links by default; use `showGithubStats: true` to override that behavior.
-
-## Deploy with GitHub Pages
-
-1. Open the repository's **Settings → Pages** page.
-2. Set **Build and deployment → Source** to **GitHub Actions**.
-3. Update `siteMeta.url`, `siteMeta.image`, and `siteMeta.repositoryUrl` in `src/content/site.js`.
-4. Push to `main`.
-
-The included [`pages.yml`](.github/workflows/pages.yml) workflow installs dependencies, builds `dist/`, and deploys it. Vite automatically uses `/` for `USERNAME.github.io` repositories and `/REPOSITORY/` for project Pages sites.
-
-For a custom domain, set `siteMeta.url` to that domain before deploying.
-
-## Project map
-
-```text
-src/content/          Editable profile and academic content
-src/App.jsx           Page rendering and section composition
-src/icons.js          Link and section icon mappings
-src/styles.css        Design system and responsive layout
-src/assets/fonts/     Bundled icon fonts
-public/images/        Avatars, paper figures, favicons, and social preview assets
-.github/workflows/    GitHub Pages deployment
-```
-
-## Check before publishing
-
-```bash
-npm run build
-npm run preview
-```
-
-Check the profile details, publication links and figures, section navigation, both color themes, and the mobile layout. Also confirm that every PNG or JPEG publication figure has its same-name WebP file.
-
-## License
-
-Athena Personal Academic Page is available under the [MIT License](LICENSE).
+Credit: layout and components by [AaronZ345/Athena-personal-academic-page](https://github.com/AaronZ345/Athena-personal-academic-page) (MIT).

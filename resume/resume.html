@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Villuri Jahnavi - Resume</title>
+<style>
+  @font-face { font-family: "CM"; src: url("fonts/KaTeX_Main-Regular.woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "CM"; src: url("fonts/KaTeX_Main-Bold.woff2"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "CM"; src: url("fonts/KaTeX_Main-Italic.woff2"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "CMTT"; src: url("fonts/KaTeX_Typewriter-Regular.woff2"); }
+  @page { size: Letter; margin: 0.4in 0.6in 0.35in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "CM", "Times New Roman", serif; font-size: 10.2pt; line-height: 1.2; color: #000; }
+  a { color: #0000ee; text-decoration: none; }
+  h1 { margin: 0; text-align: center; font-size: 21pt; letter-spacing: 0.04em; font-weight: 700; }
+  .contact { text-align: center; margin-top: 3px; }
+  .contact div + div { margin-top: 1px; }
+  h2 { margin: 9px 0 4px; font-size: 10.2pt; font-weight: 700; letter-spacing: 0.03em; border-bottom: 0.8pt solid #000; padding-bottom: 1px; text-transform: uppercase; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row b { font-weight: 700; }
+  .skills { display: grid; grid-template-columns: 190px 1fr; row-gap: 0; }
+  .skills b { font-weight: 700; }
+  ul { margin: 1px 0 4px; padding-left: 22px; }
+  li { margin: 0 0 2px; padding-left: 2px; }
+  ul.tight li { margin-bottom: 4px; }
+  ul.tight li b { font-weight: 700; }
+  .proj { margin-top: 3px; }
+  tt, code { font-family: "CMTT", monospace; font-size: 9.6pt; }
+  .cert a { font-weight: 700; }
+</style>
+</head>
+<body>
+  <h1>VILLURI JAHNAVI</h1>
+  <div class="contact">
+    <div>+91 7672040021</div>
+    <div>
+      <a href="mailto:villurijahnavi@gmail.com">villurijahnavi@gmail.com</a> &#8900;
+      <a href="https://linkedin.com/in/jahnavi-villuri-647774425">linkedin.com/in/jahnavi-villuri-647774425</a> &#8900;
+      <a href="https://github.com/jahnavi-villuri">github.com/jahnavi-villuri</a>
+    </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><span><b>B.Tech in Information Technology</b>, JNTU-GV College of Engineering</span><span>2023 - Present</span></div>
+  <div>CGPA: 8.23 / 10.0 (Up to 2nd Year)</div>
+  <div class="row"><span><b>Intermediate (Class XII)</b>, FIITJEE Junior College</span><span>2021 - 2023</span></div>
+  <div>Percentage: 93.7%</div>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <b>Languages &amp; Web</b><span>Python, JavaScript, HTML, CSS, REST API</span>
+    <b>LLM &amp; AI Concepts</b><span>Prompt Engineering, Context Engineering, Reasoning, Data Science Basics</span>
+    <b>Frameworks &amp; Libraries</b><span>Flask, Django, FastAPI, Node.js, Express.js, Streamlit, scikit-learn</span>
+    <b>Version Control &amp; Tools</b><span>Git, GitHub, JSON File Database, Data Structures (100+ LeetCode Solved)</span>
+    <b>Soft Skills</b><span>Problem Solving, Team Collaboration, Adaptability, Time Management</span>
+  </div>
+
+  <h2>Certifications</h2>
+  <ul class="cert">
+    <li><a href="https://media.geeksforgeeks.org/courses/certificates/aa791d4cc0ba5fffad282e51a7bf372a.pdf">Python Programming (6-Week Course)</a> &ndash; GeeksforGeeks</li>
+    <li><a href="https://courses.cognitiveclass.ai/certificates/2a95033d80884012b601e5d5679f6ba1">Python 101 for Data Science</a> &ndash; Cognitive Class.ai</li>
+  </ul>
+
+  <h2>Projects</h2>
+
+  <div class="proj row"><b><a href="https://github.com/jahnavi-villuri/SmartShield-AI" style="color:#000">SmartShield AI &ndash; Spam, Phishing &amp; Harmful-Comment Detector</a></b><span>Python, scikit-learn, Streamlit, pytest</span></div>
+  <ul>
+    <li>Built a learning project covering the full machine-learning lifecycle with four detectors (SMS, email, comments and phishing URL) served through a Streamlit app.</li>
+    <li>Developed data pipelines for inspection, cleaning, deduplication and splitting, then trained and evaluated traditional ML models for each detector.</li>
+    <li>Wrote 389 automated tests with linting and GitHub Actions CI, and documented model limitations and responsible-use warnings.</li>
+  </ul>
+
+  <div class="proj row"><b>BodySculpt &ndash; Health &amp; Workout Planner</b><span>Node.js, Express, JavaScript, HTML/CSS, REST API</span></div>
+  <ul>
+    <li>Engineered a full-stack health web application, incorporating a safety-limit algorithm to restrict unsafe calorie goals below 1,200/1,500 kcal and calculate healthy timelines.</li>
+    <li>Implemented local data persistence with an Express REST API backend and JSON database to handle user profile creation and meal logging.</li>
+    <li>Optimised server performance using a debounced HTTP request engine, preventing excessive server payload during high-frequency user inputs.</li>
+  </ul>
+
+  <div class="proj row"><b>Temple &amp; Pilgrimage Crowd Management System</b><span>Python, Predictive Modeling, REST API</span></div>
+  <ul>
+    <li>Developed a pilgrimage analytics platform for Smart India Hackathon (SIH) to monitor and manage temple footfall in real time.</li>
+    <li>Integrated historical footfall datasets and local climate data to predict crowd density on future dates, improving visitor safety and logistics planning.</li>
+    <li>Built location-based tracking interfaces to display live crowd metrics and weather alerts to help users plan trips efficiently.</li>
+  </ul>
+
+  <div class="proj row"><b>README Auto Generator</b><span>Python, Flask, Context Engineering, HTML/CSS</span></div>
+  <ul>
+    <li>Built a web tool with Flask and Python that formats unstructured user inputs into standardized GitHub <tt>README.md</tt> files.</li>
+    <li>Designed structured context templates for technical sections (installation, features, license), cutting down document setup time for developers.</li>
+    <li>Integrated automated file-export pipeline enabling instant, one-click file downloads for project setup.</li>
+  </ul>
+
+  <h2>Activities &amp; Achievements</h2>
+  <ul>
+    <li>Participated in Smart India Hackathon (SIH) with an automated pilgrimage crowd prediction system.</li>
+    <li>Solved 100+ algorithm and data structure problems on LeetCode focusing on arrays, strings, and dynamic logic.</li>
+  </ul>
+</body>
+</html>

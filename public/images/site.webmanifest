@@ -1,9 +1,9 @@
 {
-  "name": "Athena Personal Academic Page",
-  "short_name": "Athena Page",
+  "name": "Villuri Jahnavi | Portfolio",
+  "short_name": "Jahnavi",
   "icons": [
     {
-      "src": "/images/athena-mark.svg",
+      "src": "vj-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

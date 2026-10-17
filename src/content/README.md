@@ -335,3 +335,14 @@ npm run preview
 ```
 
 Then check the profile, section order, publication grouping, featured/compact split, publication images, links, GitHub star badges, light and dark themes, and the mobile layout. For every PNG/JPEG publication figure, verify that the same-name WebP exists in both `public/images/` and the generated `dist/images/` directory.
+
+## Personal additions (this portfolio)
+
+This copy adds three data files that the page renders automatically. See the root `README.md` for the step-by-step guide.
+
+- `achievements.js`: `title` (required), `organization`, `date`, `category`, `description`, `url`, `image` + `imageAlt`, `featured`. Category filter buttons are built from the data.
+- `certifications.js`: same fields as achievements.
+- `skills.js`: `{ category, items: [...] }` groups.
+- `projects.js` also accepts `highlights` (an array of bullet strings).
+
+`npm run check` validates these files and runs before every build.
