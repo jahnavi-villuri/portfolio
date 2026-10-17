@@ -5,9 +5,8 @@ export const siteMeta = {
     "Portfolio of Villuri Jahnavi, a B.Tech Information Technology student building Python and Node.js applications, including SmartShield AI and BodySculpt.",
   socialDescription:
     "B.Tech IT student at JNTU-GV College of Engineering. Projects in Python, Node.js, Flask and traditional machine learning.",
-  // TODO: replace with the real public URL once deployed (used for social previews only).
-  url: "https://jahnavi-villuri.github.io/",
-  image: "https://jahnavi-villuri.github.io/images/avatar.jpg",
+  url: "https://jahnavi-villuri.github.io/portfolio/",
+  image: "https://jahnavi-villuri.github.io/portfolio/images/avatar.jpg",
   repositoryUrl: "https://github.com/AaronZ345/Athena-personal-academic-page"
 };
 
